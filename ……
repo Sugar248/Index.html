@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sugarmaa | Portfolio</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; }
+body { line-height:1.6; color:#333; background:#fffafc; scroll-behavior:smooth; }
+
+/* NAVBAR */
+nav { background:#0a1f44; color:white; display:flex; justify-content:space-between; align-items:center; padding:15px 40px; position:sticky; top:0; z-index:1000; }
+nav h1{ font-size:20px; }
+nav ul{ list-style:none; display:flex; gap:25px; }
+nav ul li a{ color:white; text-decoration:none; font-weight:bold; }
+nav ul li a:hover{ color:#f4b400; }
+.menu-btn{ display:none; font-size:24px; cursor:pointer; }
+
+/* HERO */
+.hero{ height:90vh; background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url("https://images.unsplash.com/photo-1523275335684-37898b6baf30"); background-size:cover; background-position:center; display:flex; align-items:center; justify-content:center; text-align:center; color:white; padding:20px; }
+.hero h2{ font-size:50px; margin-bottom:20px; }
+.hero p{ font-size:20px; max-width:700px; }
+.hero button{ margin-top:25px; padding:12px 30px; border:none; background:#f4b400; font-size:16px; cursor:pointer; border-radius:5px; }
+.hero button:hover{ background:#e0a000; }
+
+/* SECTIONS */
+section{ padding:70px 10%; }
+section h2{ text-align:center; margin-bottom:40px; font-size:32px; color:#0a1f44; }
+
+/* ABOUT */
+.about{ display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+.about img{ width:100%; border-radius:10px; }
+
+/* SKILLS / PROJECTS */
+.cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; }
+.card{ background:white; padding:25px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.1); text-align:center; }
+.card h3{ margin-bottom:10px; color:#0a1f44; }
+
+/* CONTACT */
+.contact form{ max-width:500px; margin:auto; display:flex; flex-direction:column; gap:15px; }
+.contact input, .contact textarea{ padding:10px; border:1px solid #ccc; border-radius:5px; }
+.contact button{ padding:12px; border:none; background:#0a1f44; color:white; font-size:16px; cursor:pointer; border-radius:5px; }
+
+/* FOOTER */
+footer{ background:#0a1f44; color:white; text-align:center; padding:20px; margin-top:40px; }
+
+/* MOBILE */
+@media(max-width:768px){
+nav ul{ position:absolute; top:60px; right:0; background:#0a1f44; flex-direction:column; width:200px; display:none; padding:20px; }
+nav ul.show{ display:flex; }
+.menu-btn{ display:block; }
+.about{ grid-template-columns:1fr; }
+.hero h2{ font-size:35px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+<h1>Sugarmaa Portfolio</h1>
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+<ul id="menu">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About Me</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<!-- HERO / HOME -->
+<section class="hero" id="home">
+<div>
+<h2>Hello! I'm Sugarmaa 🌸</h2>
+<p>I love cooking, baking, and flowers. I dream of studying in Korea and becoming a global leader.</p>
+<button onclick="scrollToSection('about')">Learn More</button>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h2>About Me</h2>
+<div class="about">
+<img src="https://images.unsplash.com/photo-1507120366493-0f0eb60d6cc2" alt="Flowers">
+<p>
+I am a Grade 12 student passionate about creativity and teamwork. 
+I enjoy cooking and baking, and flowers always brighten my day. 
+I am naturally gifted with leadership skills and thrive in team projects.
+</p>
+</div>
+</section>
+
+<!-- PROJECTS / ACHIEVEMENTS -->
+<section id="projects">
+<h2>Projects & Achievements</h2>
+<div class="cards">
+<div class="card">
+<h3>Podcast Project</h3>
+<p>Created a podcast about Chemistry in Business with my team.</p>
+</div>
+<div class="card">
+<h3>Leadership</h3>
+<p>Participated in group projects and showed natural leadership skills.</p>
+</div>
+<div class="card">
+<h3>Future Goal</h3>
+<p>Plan to study in Korea to grow academically and personally.</p>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+<h2>Contact Me</h2>
+<form onsubmit="sendMessage(event)">
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Email Address" required>
+<textarea rows="5" placeholder="Your Message"></textarea>
+<button type="submit">Send Message</button>
+</form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 Sugarmaa | All Rights Reserved</p>
+</footer>
+
+<script>
+// MOBILE MENU
+function toggleMenu(){ document.getElementById("menu").classList.toggle("show"); }
+// SMOOTH SCROLL
+function scrollToSection(id){ document.getElementById(id).scrollIntoView({behavior:"smooth"}); }
+// CONTACT FORM
+function sendMessage(e){ e.preventDefault(); alert("Thank you! Your message has been sent."); }
+</script>
+
+</body>
+</html>
